@@ -103,4 +103,10 @@ GitHub Actions automatically runs the test suite when code is pushed to the repo
 
 This project demonstrates practical skills in Python development, SaaS support workflows, ticket management, API troubleshooting, database operations, automated testing, and CI/CD.
 
-**Note:** This is a demonstration application. Customer response drafts require human review before being sent.
+**Note:** This is a demonstration application. Customer response drafts require human review before being sent.## Application Screenshots
+
+### Support Dashboard
+![Support Dashboard](screenshots/dashboard.png)
+
+### Ticket Analysis and Response Draft
+![Ticket Analysis](screenshots/analysis.png)
