@@ -1,0 +1,89 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ticket Analysis Results</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+    <header>
+        <h1>Ticket Analysis Results</h1>
+        <p>Automated support analysis and response preparation</p>
+    </header>
+
+    <section class="panel">
+        <h2>Customer Issue</h2>
+        <p>{{ message }}</p>
+    </section>
+
+    <section class="stats">
+        <div class="stat-card">
+            <h3>Category</h3>
+            <p>{{ analysis.category }}</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Priority</h3>
+            <p>{{ analysis.priority }}</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>HTTP Status Codes</h3>
+            <p>
+                {% if analysis.status_codes %}
+                    {{ analysis.status_codes|join(", ") }}
+                {% else %}
+                    None detected
+                {% endif %}
+            </p>
+        </div>
+    </section>
+
+    <section class="panel">
+        <h2>Troubleshooting Suggestions</h2>
+
+        <ul>
+            {% for suggestion in analysis.suggestions %}
+                <li>{{ suggestion }}</li>
+            {% endfor %}
+        </ul>
+    </section>
+
+    <section class="panel">
+        <h2>Draft Customer Response</h2>
+
+        <textarea id="responseDraft" rows="8">{{ analysis.draft_response }}</textarea>
+
+        <button type="button" onclick="copyResponse()">
+            Copy Response
+        </button>
+
+        <p class="notice">
+            Review and approve this draft before sending it to the customer.
+            This application does not send emails automatically.
+        </p>
+    </section>
+
+    <a href="{{ url_for('dashboard') }}" class="back-link">
+        Back to Dashboard
+    </a>
+
+</div>
+
+<script>
+function copyResponse() {
+    const response = document.getElementById("responseDraft");
+
+    navigator.clipboard.writeText(response.value)
+        .then(() => alert("Response copied successfully!"))
+        .catch(() => alert("Could not copy response. Please copy it manually."));
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,134 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SaaS Support Workflow Assistant</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+    <header>
+        <h1>SaaS Support Workflow Assistant</h1>
+        <p>Customer Support Ticket Management Dashboard</p>
+    </header>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <div class="alert {{ category }}">{{ message }}</div>
+        {% endfor %}
+    {% endwith %}
+
+    <section class="stats">
+        <div class="stat-card">
+            <h3>Total Tickets</h3>
+            <p>{{ stats.total }}</p>
+        </div>
+        <div class="stat-card">
+            <h3>Open</h3>
+            <p>{{ stats.open }}</p>
+        </div>
+        <div class="stat-card">
+            <h3>In Progress</h3>
+            <p>{{ stats.in_progress }}</p>
+        </div>
+        <div class="stat-card">
+            <h3>Resolved</h3>
+            <p>{{ stats.resolved }}</p>
+        </div>
+        <div class="stat-card">
+            <h3>High Priority</h3>
+            <p>{{ stats.high_priority }}</p>
+        </div>
+    </section>
+
+    <section class="panel">
+        <h2>Create Support Ticket</h2>
+
+        <form action="{{ url_for('create_new_ticket') }}" method="POST">
+
+            <label>Customer Name</label>
+            <input type="text" name="customer_name" required>
+
+            <label>Customer Email</label>
+            <input type="email" name="customer_email" required>
+
+            <label>Customer Issue</label>
+            <textarea name="message" rows="4" required></textarea>
+
+            <button type="submit">Create & Analyze Ticket</button>
+        </form>
+    </section>
+
+    <section class="panel">
+        <h2>Analyze Ticket Preview</h2>
+
+        <form action="{{ url_for('analyze_preview') }}" method="POST">
+            <label>Enter Customer Issue</label>
+            <textarea name="message" rows="3" required></textarea>
+
+            <button type="submit">Analyze Issue</button>
+        </form>
+    </section>
+
+    <section class="panel">
+        <h2>Support Tickets</h2>
+
+        {% if tickets %}
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Customer</th>
+                            <th>Issue</th>
+                            <th>Category</th>
+                            <th>Priority</th>
+                            <th>Status</th>
+                            <th>Update Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for ticket in tickets %}
+                        <tr>
+                            <td>#{{ ticket.id }}</td>
+                            <td>
+                                {{ ticket.customer_name }}<br>
+                                <small>{{ ticket.customer_email }}</small>
+                            </td>
+                            <td>{{ ticket.message }}</td>
+                            <td>{{ ticket.category }}</td>
+                            <td>
+                                <span class="priority {{ ticket.priority|lower }}">
+                                    {{ ticket.priority }}
+                                </span>
+                            </td>
+                            <td>{{ ticket.status }}</td>
+                            <td>
+                                <form action="{{ url_for('update_status', ticket_id=ticket.id) }}" method="POST">
+                                    <select name="status">
+                                        <option value="Open" {% if ticket.status == "Open" %}selected{% endif %}>Open</option>
+                                        <option value="In Progress" {% if ticket.status == "In Progress" %}selected{% endif %}>In Progress</option>
+                                        <option value="Resolved" {% if ticket.status == "Resolved" %}selected{% endif %}>Resolved</option>
+                                    </select>
+                                    <button type="submit">Update</button>
+                                </form>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <p>No support tickets yet. Create your first ticket above.</p>
+        {% endif %}
+    </section>
+
+</div>
+
+</body>
+</html>
